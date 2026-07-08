@@ -24,8 +24,8 @@ def _get_random_wallpaper():
 
 def _set_wallpaper(workspace: str):
     _ = subprocess.run([
-        "feh",
-        "--bg-fill",
+        "xwallpaper",
+        "--zoom",
         str(workspace_wallpapers[workspace])
     ])
 
@@ -48,13 +48,13 @@ def main():
     i3.on(Event.WORKSPACE_EMPTY, on_ws_empty)
     i3.main()
 
-WALLPAPER_PATH: Path = Path.home() / Path("Wallpapers")
+WALLPAPER_PATH: Path = Path.home() / "Wallpapers"
 WALLPAPERS = _get_all_wallpapers() # Cache once on launch. 
 workspace_wallpapers = defaultdict(_get_random_wallpaper)
 
 if __name__ == "__main__":
     if WALLPAPERS: # Only run if our wallpaper folder has actual wallpapers found.
-        main()
+       main()
     else:
         prefix = "[I3_WP_Cycle]: "
         print(f"{prefix}Error no wallpapers in {WALLPAPER_PATH}\n{prefix}Shutting down.")
